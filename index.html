@@ -11,7 +11,7 @@
 <style>
 /* VOICE formal and calm: an academic homepage read by search committees and colleagues
    IDEA a mission ground track: one orbit line that passes over every setting the research studies
-   PICTURE the orbit drawn in orange across a warm white band, four clickable stations (hospitals, manufacturing plants, tech startups, space entrepreneurs) that lead to the papers
+   PICTURE the orbit drawn in orange across a warm white band, four clickable stations (hospitals, manufacturing plants, tech startups, space entrepreneurs) that lead to the papers, grouped into two branches: organizational performance (blue) and entrepreneurial decision-making (orange)
    COLOUR white page, pale blue-white band, deep navy ink; blue carries the orbit and links, orange marks stations and status tags
    TYPE Inter for names, headings and labels; Literata, a typeface designed for screen reading, for body text
    LAYOUT band: name and links over the full-width track; below, one 760px reading column with a side index on wide screens */
@@ -51,6 +51,8 @@ nav a:hover{color:var(--bandink);text-decoration:underline}
 .fig{position:relative;height:clamp(230px,30vw,330px);margin-top:clamp(18px,3vw,36px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:500 16px "Inter",sans-serif;fill:var(--bandink);paint-order:stroke;stroke:var(--band);stroke-width:5px}
+.fig .br{font:600 12.5px "Inter",sans-serif;letter-spacing:.09em;text-transform:uppercase;stroke-width:6px}
+.fig .br.perf{fill:var(--line)}.fig .br.entr{fill:var(--accent)}
 .fig .sub{font-weight:400;fill:var(--bandmute);font-size:13px}
 .st{cursor:pointer;outline:none}
 .st .core{transform-box:fill-box;transform-origin:center;transition:transform .2s ease}
@@ -85,7 +87,7 @@ nav a:hover{color:var(--bandink);text-decoration:underline}
         <a class="btn" href="https://x.com/ymaxwang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>X</a>
       </div>
     </div>
-    <div class="fig" aria-label="An orbit line passing over four research settings: hospitals, factory floors, startups and the International Space Station"><svg id="track" role="img"></svg></div>
+    <div class="fig" aria-label="An orbit line passing over four research settings in two branches: organizational performance (hospitals and manufacturing plants) and entrepreneurial decision-making (tech startups and space entrepreneurs)"><svg id="track" role="img"></svg></div>
   </div>
 </header>
 
@@ -113,7 +115,7 @@ p{margin:0 0 18px;max-width:68ch}
     <div>
       <section id="about">
         <h2>About</h2>
-        <p>I am an Adjunct Assistant Professor at Columbia. My research asks how technology, broadly defined, changes the way work is organized and strategized: how health IT reshapes collaboration among medical scientists, how management practices affect workers through their peers, how tech startups position themselves for acquisition or IPO, and how entrepreneurs use the International Space Station to create scientific and economic value.</p>
+        <p>I am an Adjunct Assistant Professor at Columbia. My research asks when and how technology, broadly defined, improves organizational performance and decision-making by changing the way work is organized and strategized: how health IT reshapes collaboration among medical scientists, how management practices affect workers through their peers, how tech startups position themselves for acquisition or IPO, and how entrepreneurs use the International Space Station to create scientific and economic value.</p>
         <p>I combine causal inference and machine learning with interviews and fieldwork, and I work closely with researchers in the public sector and industry. My work has been featured by Nature, NASA, the ISS U.S. National Laboratory and the National Library of Medicine.</p>
         <p>I received my PhD in Management from Columbia Business School. I also hold an MA from Columbia GSAS and a BA from Rutgers SAS, both in economics. Before my PhD, I was a research assistant at the National Bureau of Economic Research and Harvard Business School, and before that an engineer at Philips and LVMH.</p>
       </section>
@@ -142,6 +144,11 @@ p{margin:0 0 18px;max-width:68ch}
 .absfig{margin:16px 0 0}
 .absfig img{display:block;width:100%;height:auto;max-width:100%;background:#fff;border:1px solid var(--rule);border-radius:6px}
 .absfig figcaption{margin-top:8px;font:14px/1.45 "Inter",sans-serif;color:var(--mute)}
+.companion{margin-top:20px;padding:4px 0 4px 18px;border-left:3px solid var(--btnb)}
+.companion .clabel{font:600 12px "Inter",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.companion h5{font:600 16.5px/1.35 "Inter",sans-serif;margin:0 0 6px;color:var(--head)}
+.companion h5 a.tl{color:inherit;text-decoration:none}.companion h5 a.tl:hover{color:var(--link);text-decoration:underline}
+.companion p{font-size:15.5px}
 .figrow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
 @media(min-width:760px){.figrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .figrow .absfig{margin:0}
@@ -168,17 +175,24 @@ p{margin:0 0 18px;max-width:68ch}
         <h2>Research</h2>
 
         <h3>Working papers</h3>
-        <article class="paper" id="p-plants">
-          <h4>The Hawthorne Experiments: Digital History and Management Studies</h4>
-          <p class="meta">With Juan Alcácer and Bruce Kogut · <span class="tag">In preparation</span> Keynote, EURAM 2025</p>
-          <p>We pair newly digitized Hawthorne records with LLM-based agents that recover worker traits the archives never captured. Our results show that scientific-management interventions had no lasting effect on output; what changed was how workers' performance co-moved with that of their peers.</p>
-          <details class="abs"><summary>Abstract</summary><div class="body"><p>Do managerial interventions durably improve productivity? We revisit the Hawthorne experiments using newly digitized daily output records and the seating arrangements documented in the original study. To recover worker traits that the archives never recorded, we use LLM-based agents to simulate worker interactions grounded in the historical data. We find that scientific-management interventions, such as changes to workdays and rest periods, had no lasting effect on output, and little evidence of a &ldquo;Hawthorne effect.&rdquo; What changed was peer dynamics: when workers were seated closer together, their productivity converged; when they were moved apart, it diverged. A shared identity amplifies these effects, as co-movement in workers&rsquo; emotions and personality traits extends them in both directions. Management practices, our results suggest, shape performance through the workplace interactions they reorganize.</p><div class="figrow"><figure class="absfig"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/hawthorne_gap.webp" width="1600" height="960" alt="Productivity gap between paired workers, net of daily shocks, before, at and after a seat change, for pairs moved closer (Connect), moved apart (Separate) and unchanged. At the seat change the gap narrows for Connect pairs and widens for Separate pairs." loading="lazy"></button><figcaption>Productivity gap between paired workers around a seat change, net of daily shocks.</figcaption></figure><figure class="absfig"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/hawthorne_seats.webp" width="1884" height="596" alt="Hand-drawn diagrams of worker seating arrangements in the Hawthorne experiments, July 1929 to August 1931, with numbered workers and lines linking them." loading="lazy"></button><figcaption>Seat arrangements during the Hawthorne experiments. Source: Whitehead (1938), Vol. 2, graph D23.</figcaption></figure></div><p class="hint">Select a figure to enlarge it.</p></div></details>
-        </article>
         <article class="paper" id="p-hospitals">
           <h4>How Digitization Shapes Scientific Collaboration: Evidence from Electronic Health Records</h4>
           <p class="meta"><span class="tag">Job market paper</span><span class="tag">Under review</span></p>
           <p>When U.S. teaching hospitals adopted electronic health records, their scientists collaborated more and with more intellectually diverse partners, especially where hospitals shared a compatible system.</p>
           <details class="abs"><summary>Abstract</summary><div class="body"><p>Digitization transforms knowledge production in teams by improving data interpretability and shareability. This paper validates this claim by estimating the effect of adopting Electronic Health Records (EHR) on scientists working at US hospitals. EHR is a digitization technology that standardizes and centralizes patient record data. It is designed to improve care delivery, and its adoption has been regulated since 2009. Using a panel of scientists from 148 teaching hospitals, I show that digitization increases collaboration by 6.5% and intellectual diversity by 1.3%. This effect from EHR adoption surpasses those of conventional health information technologies without restrictive data standards and intensifies when collaborators are sharing a common operating system. I then show that digitization compromises research outcomes in citations and novelty, likely due to adjustment costs, and senior scientists, whose experiences attenuate adjustment costs, benefit more from working with EHR. I corroborate these analyses using interviews with real-life medical scientists.</p><figure class="absfig"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/ehr_event_study.webp" width="1446" height="624" alt="Event-study plots: (a) effect on rate of collaboration and (b) effect on intellectual diversity, by year relative to EHR adoption. Estimates are near zero before adoption and positive from year 0 onward." loading="lazy"></button><figcaption>Effects of EHR adoption on (a) the rate of collaboration and (b) intellectual diversity, by year relative to adoption. Blue marks years before adoption, orange years after; bars show confidence intervals.</figcaption></figure></div></details>
+          <div class="companion" id="p-nlm">
+            <p class="clabel">Related paper</p>
+            <h5><a class="tl" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4923505">Collaboration in Medical Science and Innovation</a></h5>
+            <p class="meta">Columbia Business School Research Paper No. 4923505 · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4923505">SSRN</a></p>
+            <p>Seventy years of National Library of Medicine data show that collaboration now dominates biomedical science, and that a team&rsquo;s knowledge diversity, more than its size, goes with novel and disruptive work.</p>
+            <details class="abs"><summary>Abstract</summary><div class="body"><p>Recent research has increasingly emphasized the significance of collaboration in driving innovation. However, the understanding of how scientists and engineers manage teamwork remains limited, despite the ongoing debates surrounding our capacity to push forward the frontiers of science and technology. To address this issue, this study utilizes comprehensive bibliometric data from the National Library of Medicine to examine the innovative processes and outcomes within the field of biomedicine and life sciences. Interesting results are reported after a simple statistical analysis. Over the past seventy years, the diffusion of scientific knowledge has surged, yet the disruptive nature of discoveries has declined. As knowledge has become more intricate, science itself has become more novel. Collaboration has become the dominant approach to scientific research, but the underlying mechanisms driving its effectiveness remain enigmatic. While larger teams are adept at attracting citations to their publications, generating truly disruptive and novel findings seems to necessitate different qualities. The diversity of knowledge within a team emerges as a crucial factor in achieving scientific success, leading to innovation across various metrics. In light of these findings, further exploration of the forces driving scientific research and their interplay is warranted, particularly as we navigate the era of rapid digitization and strive to foster future innovation.</p><figure class="absfig solo"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/nlm_coauthor_distance.webp" width="1292" height="1106" alt="Three panels on coauthor distance as knowledge diversity: (a) knowledge distance among coauthors rising from about 0 in 1975 to about 0.4 in 2021, higher for star articles after 2013; (b) a histogram of author-author distances with a spike at zero; (c) coauthor distance against number of coauthors, with no clear slope." loading="lazy"></button><figcaption>Coauthor distance as knowledge diversity: (a) trend in coauthor distance, (b) distribution of coauthor distances, (c) team size and coauthor distance. About 4.8 million coauthor pairs, 1975–2022; a star article receives more citations than 95% of papers published in the same month.</figcaption></figure><p class="hint">Select the figure to enlarge it.</p></div></details>
+          </div>
+        </article>
+        <article class="paper" id="p-plants">
+          <h4>The Hawthorne Experiments: Digital History and Management Studies</h4>
+          <p class="meta">With Juan Alcácer and Bruce Kogut · <span class="tag">In preparation</span> Keynote, EURAM 2025</p>
+          <p>We pair newly digitized Hawthorne records with LLM-based agents that recover worker traits the archives never captured. Our results show that scientific-management interventions had no lasting effect on output; what changed was how workers' performance co-moved with that of their peers.</p>
+          <details class="abs"><summary>Abstract</summary><div class="body"><p>Do managerial interventions durably improve productivity? We revisit the Hawthorne experiments using newly digitized daily output records and the seating arrangements documented in the original study. To recover worker traits that the archives never recorded, we use LLM-based agents to simulate worker interactions grounded in the historical data. We find that scientific-management interventions, such as changes to workdays and rest periods, had no lasting effect on output, and little evidence of a &ldquo;Hawthorne effect.&rdquo; What changed was peer dynamics: when workers were seated closer together, their productivity converged; when they were moved apart, it diverged. A shared identity amplifies these effects, as co-movement in workers&rsquo; emotions and personality traits extends them in both directions. Management practices, our results suggest, shape performance through the workplace interactions they reorganize.</p><div class="figrow"><figure class="absfig"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/hawthorne_gap.webp" width="1600" height="960" alt="Productivity gap between paired workers, net of daily shocks, before, at and after a seat change, for pairs moved closer (Connect), moved apart (Separate) and unchanged. At the seat change the gap narrows for Connect pairs and widens for Separate pairs." loading="lazy"></button><figcaption>Productivity gap between paired workers around a seat change, net of daily shocks.</figcaption></figure><figure class="absfig"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/hawthorne_seats.webp" width="1884" height="596" alt="Hand-drawn diagrams of worker seating arrangements in the Hawthorne experiments, July 1929 to August 1931, with numbered workers and lines linking them." loading="lazy"></button><figcaption>Seat arrangements during the Hawthorne experiments. Source: Whitehead (1938), Vol. 2, graph D23.</figcaption></figure></div><p class="hint">Select a figure to enlarge it.</p></div></details>
         </article>
         <article class="paper" id="p-startups">
           <h4>Acquisition or IPO? Strategic Orientation in the Market for Startup Exits</h4>
@@ -186,18 +200,12 @@ p{margin:0 0 18px;max-width:68ch}
           <p>We build a machine-learning measure of whether a startup is oriented toward acquisition or IPO. Since 1996, SBIR-funded startups have tilted toward acquisition, especially in patent-intensive regions.</p>
           <details class="abs"><summary>Abstract</summary><div class="body"><p>How does a startup differ when seeking acquisition vs. IPO? To study this question, we develop a machine learning approach to estimate firms’ strategic orientation conditional on quality using their initial characteristics. We implement this approach on all firms receiving their first SBIR grant and document significant heterogeneity in exit orientation: for otherwise similar firms, some orient more toward being acquired than others. Since 1996, orientation towards acquisition has increased by 0.8 standard deviations, suggesting a 40% increase in the ratio of the probability of acquisition to IPO. Geographically, firms are more acquisition-oriented in patent-intensive CBSAs and vice versa in trademark-intensive ones. Finally, conditional on orientation, firms in locations with higher patenting, venture capital, and a stronger entrepreneurship ecosystem are more likely to be acquired.</p><div class="figrow"><figure class="absfig"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/sbir_orientation.webp" width="1438" height="734" alt="Scatter of average firm orientation toward acquisition by SBIR cohort, 1983 to 2019, with an upward linear trend from about -0.4 to 0.45." loading="lazy"></button><figcaption>Trend in firm orientation toward acquisition, by cohort.</figcaption></figure><figure class="absfig"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/sbir_categories.webp" width="1432" height="656" alt="Line chart of the average probability of six technological categories among SBIR grants by cohort, 1983 to 2019. Data, software and information rises sharply after 2013; cell, cancer and tumor falls after 2014." loading="lazy"></button><figcaption>Technological categories of SBIR grants, by cohort.</figcaption></figure></div><p class="hint">Select a figure to enlarge it.</p></div></details>
         </article>
-        
-        <article class="paper" id="p-nlm">
-          <h4>Collaboration in Medical Science and Innovation</h4>
-          <p class="meta"><span class="tag">Columbia Business School Research Paper No. 4923505</span> <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4923505">SSRN</a></p>
-          <details class="abs"><summary>Abstract</summary><div class="body"><p>Recent research has increasingly emphasized the significance of collaboration in driving innovation. However, the understanding of how scientists and engineers manage teamwork remains limited, despite the ongoing debates surrounding our capacity to push forward the frontiers of science and technology. To address this issue, this study utilizes comprehensive bibliometric data from the National Library of Medicine to examine the innovative processes and outcomes within the field of biomedicine and life sciences. Interesting results are reported after a simple statistical analysis. Over the past seventy years, the diffusion of scientific knowledge has surged, yet the disruptive nature of discoveries has declined. As knowledge has become more intricate, science itself has become more novel. Collaboration has become the dominant approach to scientific research, but the underlying mechanisms driving its effectiveness remain enigmatic. While larger teams are adept at attracting citations to their publications, generating truly disruptive and novel findings seems to necessitate different qualities. The diversity of knowledge within a team emerges as a crucial factor in achieving scientific success, leading to innovation across various metrics. In light of these findings, further exploration of the forces driving scientific research and their interplay is warranted, particularly as we navigate the era of rapid digitization and strive to foster future innovation.</p><figure class="absfig solo"><button class="zoom" type="button" aria-label="Enlarge figure"><img src="img/nlm_coauthor_distance.webp" width="1292" height="1106" alt="Three panels on coauthor distance as knowledge diversity: (a) knowledge distance among coauthors rising from about 0 in 1975 to about 0.4 in 2021, higher for star articles after 2013; (b) a histogram of author-author distances with a spike at zero; (c) coauthor distance against number of coauthors, with no clear slope." loading="lazy"></button><figcaption>Coauthor distance as knowledge diversity: (a) trend in coauthor distance, (b) distribution of coauthor distances, (c) team size and coauthor distance. About 4.8 million coauthor pairs, 1975–2022; a star article receives more citations than 95% of papers published in the same month.</figcaption></figure><p class="hint">Select the figure to enlarge it.</p></div></details>
-        </article>
 
         <h3>Publications</h3>
         <article class="paper" id="p-space">
           <h4><a class="tl" href="https://doi.org/10.1038/s41526-025-00485-w">Assessing the Scientific and Economic Impacts of the Experiments Conducted onboard the International Space Station</a></h4>
           <p class="meta">With Ken Savin · <em>npj Microgravity</em>, 2025</p>
-          <p>The first systematic test of whether research in space pays off. Linking 1,339 NASA-sponsored ISS experiments to the papers and patents they produced, we find they earn 63% more paper citations and 82% more patent citations than comparable studies on Earth, their &ldquo;digital twins.&rdquo; The advantage comes mainly from public science; commercial experiments show limited knowledge spillovers, which may reflect firms&rsquo; strategic considerations.</p>
+          <p>The first systematic test of whether research in space pays off. Linking 1,339 NASA-sponsored ISS experiments to the papers and patents they produced, we find they earn 63% more paper citations and 82% more patent citations than comparable studies on Earth, their &ldquo;digital twins.&rdquo; The advantage comes mainly from public science; commercial experiments show limited knowledge spillovers, which may reflect firms&rsquo; strategic choice.</p>
           <p class="media">Selected media coverage: <a href="https://doi.org/10.1038/s41526-025-00485-w">Nature</a>, <a href="https://astrobiology.com/2025/07/15/nasa-spaceline-current-awareness-list-1157-10-july-2025-space-life-science-research-results/">NASA</a>, <a href="https://issnationallab.org/?p=49961">the ISS U.S. National Laboratory</a> and <a href="https://business.columbia.edu/insights/iss-space-research-vs-earth-impact">CBS Insights</a>.</p>
         </article>
 
@@ -261,7 +269,8 @@ footer{background:var(--band);color:var(--bandmute);font:14px "Inter",sans-serif
     const W = s.clientWidth, H = s.clientHeight;
     if (!W || !H) return;
     const narrow = W < 560;
-    const top = 30, bot = H - 30, mid = (top + bot) / 2, amp = (bot - top) / 2 - 10;
+    const brH = narrow ? 46 : 32;
+    const top = 30 + brH, bot = H - 30, mid = (top + bot) / 2, amp = (bot - top) / 2 - 10;
     const y = x => mid - amp * Math.sin((x / W) * Math.PI * 2 * 1.25 + 0.6);
     let grid = '';
     let seed = 7;
@@ -273,6 +282,23 @@ footer{background:var(--band);color:var(--bandmute);font:14px "Inter",sans-serif
     let d = '', d2 = '';
     for (let x = 0; x <= W; x += 4) d += (x ? 'L' : 'M') + x + ' ' + y(x).toFixed(1);
     for (let x = 0; x <= W; x += 4) d2 += (x ? 'L' : 'M') + x + ' ' + (y(x - W * .4) ).toFixed(1);
+    const seg = (a, b) => { let p = ''; for (let x = a; x <= b; x += 4) p += (x === a ? 'M' : 'L') + x + ' ' + y(x).toFixed(1); return p; };
+    const half = W / 2, gap = 8;
+    const branches = [
+      {t: 'Organizational performance', cls: 'perf', col: C('--line'), a: 0, b: half - gap, op: .13},
+      {t: 'Entrepreneurial decision-making', cls: 'entr', col: C('--dot'), a: half + gap, b: W, op: .16}
+    ];
+    let br = '';
+    branches.forEach(o => {
+      br += `<path d="${seg(Math.round(o.a), Math.round(o.b))}" fill="none" stroke="${o.col}" stroke-opacity="${o.op}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>`;
+      const x1 = o.a + (o.a ? 6 : 4), x2 = o.b - (o.b === W ? 4 : 6), cx = (x1 + x2) / 2;
+      const words = o.t.split(' ');
+      const lines = narrow ? [words[0], words.slice(1).join(' ')] : [o.t];
+      const yb = narrow ? 40 : 26;
+      const tsp = lines.map((l, k) => `<tspan x="${cx}" y="${yb - 9 - (lines.length - 1 - k) * 15}">${l}</tspan>`).join('');
+      br += `<path d="M${x1} ${yb + 6}V${yb}H${x2}V${yb + 6}" fill="none" stroke="${o.col}" stroke-opacity=".55" stroke-width="1.3"/>` +
+        `<text class="br ${o.cls}" text-anchor="middle">${tsp}</text>`;
+    });
     let st = '';
     stations.forEach((o, i) => {
       const x = o.p * W, yy = y(x);
@@ -301,6 +327,7 @@ footer{background:var(--band);color:var(--bandmute);font:14px "Inter",sans-serif
     s.setAttribute('viewBox', `0 0 ${W} ${H}`);
     s.innerHTML = grid +
       `<path d="${d2}" fill="none" stroke="${C('--ghost')}" stroke-width="1.2" stroke-dasharray="3 6"/>` +
+      br +
       `<path d="${d}" fill="none" stroke="${C('--line')}" stroke-width="2" stroke-linecap="round"/>` +
       st;
   };
