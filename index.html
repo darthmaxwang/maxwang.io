@@ -3,15 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Max Wang</title>
-<meta name="claude:search" content="Academic personal website for a business school researcher in technology strategy. Visitors read a short bio, browse publications, working papers and work in progress, see teaching, and follow links to profiles. The top band shows an orbital ground-track drawing whose four clickable stations, hospitals, manufacturing plants, tech startups and space entrepreneurs, lead to the related papers. Also known as a faculty homepage or academic CV site.">
+<title>Max Wang · Columbia Business School</title>
+<meta name="description" content="Max Wang is an Adjunct Assistant Professor of Business at Columbia Business School. He studies how technology shapes organizational performance, in established organizations that adopt it and in new ventures built on it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Max Wang · Columbia Business School">
+<meta property="og:description" content="Max Wang is an Adjunct Assistant Professor of Business at Columbia Business School. He studies how technology shapes organizational performance, in established organizations that adopt it and in new ventures built on it.">
+<meta property="og:url" content="https://maxwang.io/">
+<link rel="canonical" href="https://maxwang.io/">
+<meta name="claude:search" content="Academic personal website for a business school researcher who studies how technology shapes organizations, through adoption and entrepreneurship. Visitors read a short bio, browse publications, working papers and work in progress, see teaching, and follow links to profiles. The top band shows an orbital ground-track drawing whose four clickable stations, hospitals, manufacturing plants, tech startups and space entrepreneurs, lead to the related papers. Also known as a faculty homepage or academic CV site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE formal and calm: an academic homepage read by search committees and colleagues
    IDEA a mission ground track: one orbit line that passes over every setting the research studies
-   PICTURE the orbit drawn in orange across a warm white band, four clickable stations (hospitals, manufacturing plants, tech startups, space entrepreneurs) that lead to the papers, grouped into two branches: organizational performance (blue) and entrepreneurial decision-making (orange)
+   PICTURE the orbit drawn in orange across a warm white band, four clickable stations (hospitals, manufacturing plants, tech startups, space entrepreneurs) that lead to the papers, grouped into two branches: adoption (blue) and entrepreneurship (orange)
    COLOUR white page, pale blue-white band, deep navy ink; blue carries the orbit and links, orange marks stations and status tags
    TYPE Inter for names, headings and labels; Literata, a typeface designed for screen reading, for body text
    LAYOUT band: name and links over the full-width track; below, one 760px reading column with a side index on wide screens */
@@ -52,6 +58,7 @@ nav a:hover{color:var(--bandink);text-decoration:underline}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:500 16px "Inter",sans-serif;fill:var(--bandink);paint-order:stroke;stroke:var(--band);stroke-width:5px}
 .fig .br{font:600 14px "Inter",sans-serif;letter-spacing:.09em;text-transform:uppercase;stroke-width:6px}
+@media(max-width:520px){.fig .br{font-size:12.5px;letter-spacing:.05em}}
 .fig .br.perf{fill:var(--line)}.fig .br.entr{fill:var(--accent)}
 .fig .sub{font-weight:400;fill:var(--bandmute);font-size:13px}
 .st{cursor:pointer;outline:none}
@@ -79,7 +86,7 @@ nav a:hover{color:var(--bandink);text-decoration:underline}
       <img class="portrait" src="img/headshot.webp" width="640" height="640" alt="Portrait of Max Wang">
       <h1>Max Wang</h1>
       <p class="role">Adjunct Assistant Professor of Business, Columbia Business School</p>
-      <p class="lede">I study how technology changes the way people and organizations work together, in hospitals, manufacturing plants, startups and space.</p>
+      <p class="lede">I study how technology shapes organizations, from the hospitals and manufacturing plants that adopt it to the startups and space ventures built on it.</p>
       <div class="links">
         <a class="btn" href="https://drive.google.com/open?id=1pIm94D_sYlGB7No3y8z2VIzbUGPCMElc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6zm7 1.5V9h5.5zM8 13h10v1.6H8zm0 3.5h10v1.6H8z"/></svg>CV</a>
         <a class="btn" href="https://business.columbia.edu/faculty/people/max-wang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-7 9.2V16c0 1.7 3.1 4 7 4s7-2.3 7-4v-3.8l-7 3.8-7-3.8z"/></svg>CBS profile</a>
@@ -87,7 +94,7 @@ nav a:hover{color:var(--bandink);text-decoration:underline}
         <a class="btn" href="https://x.com/ymaxwang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>X</a>
       </div>
     </div>
-    <div class="fig" aria-label="An orbit line passing over four research settings in two branches: organizational performance (hospitals and manufacturing plants) and entrepreneurial decision-making (tech startups and space entrepreneurs)"><svg id="track" role="img"></svg></div>
+    <div class="fig" aria-label="An orbit line passing over four research settings in two branches: adoption (hospitals and manufacturing plants) and entrepreneurship (tech startups and space entrepreneurs)"><svg id="track" role="img"></svg></div>
   </div>
 </header>
 
@@ -115,7 +122,7 @@ p{margin:0 0 18px;max-width:68ch}
     <div>
       <section id="about">
         <h2>About</h2>
-        <p>I am an Adjunct Assistant Professor at Columbia. My research asks when and how technology, broadly defined, improves organizational performance and decision-making by changing the way work is organized and strategized: how health IT reshapes collaboration among medical scientists, how management practices affect workers through their peers, how tech startups position themselves for acquisition or IPO, and how entrepreneurs use the International Space Station to create scientific and economic value.</p>
+        <p>I am an Adjunct Assistant Professor at Columbia. My research asks how technology, broadly defined, shapes organizational performance. Organizations meet technology in two ways. Established organizations adopt it, which affects how work is organized: health IT changed how medical scientists collaborate, and management practices changed how factory workers interact with one another. New ventures are built on it, which affects how strategy is formulated: a startup&rsquo;s tech portfolio and local ecosystem steer its exit, and space entrepreneurs build ventures on access to the International Space Station.</p>
         <p>I combine causal inference and machine learning with interviews and fieldwork, and I work closely with researchers in the public sector and industry. My work has been featured by NASA, the ISS U.S. National Laboratory and the National Library of Medicine.</p>
         <p>I received my PhD in Management from Columbia Business School. I also hold an MA from Columbia GSAS and a BA from Rutgers SAS, both in economics. Before my PhD, I was a research assistant at the National Bureau of Economic Research and Harvard Business School, and before that an engineer at Philips and LVMH.</p>
       </section>
@@ -278,7 +285,7 @@ footer{background:var(--band);color:var(--bandmute);font:14px "Inter",sans-serif
     const W = s.clientWidth, H = s.clientHeight;
     if (!W || !H) return;
     const narrow = W < 560;
-    const brH = narrow ? 52 : 34;
+    const brH = 34;
     const top = 30 + brH, bot = H - 30, mid = (top + bot) / 2, amp = (bot - top) / 2 - 10;
     const y = x => mid - amp * Math.sin((x / W) * Math.PI * 2 * 1.25 + 0.6);
     let grid = '';
@@ -294,16 +301,16 @@ footer{background:var(--band);color:var(--bandmute);font:14px "Inter",sans-serif
     const seg = (a, b) => { let p = ''; for (let x = a; x <= b; x += 4) p += (x === a ? 'M' : 'L') + x + ' ' + y(x).toFixed(1); return p; };
     const half = W / 2, gap = 8;
     const branches = [
-      {t: 'Organizational performance', cls: 'perf', col: C('--line'), a: 0, b: half - gap, op: .13},
-      {t: 'Entrepreneurial decision-making', cls: 'entr', col: C('--dot'), a: half + gap, b: W, op: .16}
+      {t: 'Adoption', cls: 'perf', col: C('--line'), a: 0, b: half - gap, op: .13},
+      {t: 'Entrepreneurship', cls: 'entr', col: C('--dot'), a: half + gap, b: W, op: .16}
     ];
     let br = '';
     branches.forEach(o => {
       br += `<path d="${seg(Math.round(o.a), Math.round(o.b))}" fill="none" stroke="${o.col}" stroke-opacity="${o.op}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>`;
       const x1 = o.a + (o.a ? 6 : 4), x2 = o.b - (o.b === W ? 4 : 6), cx = (x1 + x2) / 2;
       const words = o.t.split(' ');
-      const lines = narrow ? [words[0], words.slice(1).join(' ')] : [o.t];
-      const yb = narrow ? 46 : 28;
+      const lines = (narrow && words.length > 1) ? [words[0], words.slice(1).join(' ')] : [o.t];
+      const yb = 28;
       const tsp = lines.map((l, k) => `<tspan x="${cx}" y="${yb - 9 - (lines.length - 1 - k) * 17}">${l}</tspan>`).join('');
       br += `<path d="M${x1} ${yb + 6}V${yb}H${x2}V${yb + 6}" fill="none" stroke="${o.col}" stroke-opacity=".55" stroke-width="1.3"/>` +
         `<text class="br ${o.cls}" text-anchor="middle">${tsp}</text>`;
