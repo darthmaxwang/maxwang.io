@@ -56,8 +56,10 @@ nav a:hover{color:var(--bandink);text-decoration:underline}
 .btn svg{width:16px;height:16px;fill:currentColor}
 .fig{position:relative;height:clamp(230px,30vw,330px);margin-top:clamp(18px,3vw,36px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:500 16px "Inter",sans-serif;fill:var(--bandink);paint-order:stroke;stroke:var(--band);stroke-width:5px}
-.fig .br{font:600 14px "Inter",sans-serif;letter-spacing:.09em;text-transform:uppercase;stroke-width:6px}
+.fig text{font:500 16px "Inter",sans-serif;fill:var(--bandink)}
+/* labels are drawn twice: a background copy (.bg) with a soft outline underneath, then the clean text on top; works the same in every browser */
+.fig text.bg{fill:var(--band);stroke:var(--band);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.fig .br{font:600 14px "Inter",sans-serif;letter-spacing:.09em;text-transform:uppercase}.fig .br.bg{stroke-width:6px}
 @media(max-width:520px){.fig .br{font-size:12.5px;letter-spacing:.05em}}
 .fig .br.perf{fill:var(--line)}.fig .br.entr{fill:var(--accent)}
 .fig .sub{font-weight:400;fill:var(--bandmute);font-size:13px}
@@ -66,6 +68,7 @@ nav a:hover{color:var(--bandink);text-decoration:underline}
 .st text{transition:font-size .2s ease,fill .2s ease}
 .st:hover .core,.st:focus-visible .core{transform:scale(1.8)}
 .st:hover text,.st:focus-visible text{font-size:18.5px;font-weight:700;fill:var(--accent)}
+.st:hover text.bg,.st:focus-visible text.bg{fill:var(--band)}
 .paper:target{background:var(--hover);box-shadow:-12px 0 0 var(--hover),12px 0 0 var(--hover);border-radius:4px;animation:flash 2.4s ease-out}
 @keyframes flash{0%{background:#ffe2cc}100%{background:var(--hover)}}
 .halo{transform-box:fill-box;transform-origin:center;opacity:0;animation:pulse 2.8s ease-out infinite}
@@ -315,7 +318,7 @@ footer{background:var(--band);color:var(--bandmute);font:14px "Inter",sans-serif
       const yb = 28;
       const tsp = lines.map((l, k) => `<tspan x="${cx}" y="${yb - 9 - (lines.length - 1 - k) * 17}">${l}</tspan>`).join('');
       br += `<path d="M${x1} ${yb + 6}V${yb}H${x2}V${yb + 6}" fill="none" stroke="${o.col}" stroke-opacity=".55" stroke-width="1.3"/>` +
-        `<text class="br ${o.cls}" text-anchor="middle">${tsp}</text>`;
+        `<text class="br bg" aria-hidden="true" text-anchor="middle">${tsp}</text><text class="br ${o.cls}" text-anchor="middle">${tsp}</text>`;
     });
     let st = '';
     stations.forEach((o, i) => {
@@ -340,7 +343,7 @@ footer{background:var(--band);color:var(--bandmute);font:14px "Inter",sans-serif
         `<circle class="halo" style="animation-delay:-${dl}s" cx="${x}" cy="${yy}" r="11" fill="${C('--dot')}"/>` +
         `<g transform="translate(${x + 13} ${yy - 13})"><path class="spark" style="animation-delay:-${dl}s" d="M0 -6 L1.4 -1.4 L6 0 L1.4 1.4 L0 6 L-1.4 1.4 L-6 0 L-1.4 -1.4Z" fill="${C('--dot')}"/></g>` +
         `<circle class="core" cx="${x}" cy="${yy}" r="5.5" fill="${C('--dot')}" stroke="${C('--band')}" stroke-width="2"/>` +
-        `<text text-anchor="${anchor}">${tsp}</text></a>`;
+        `<text class="bg" aria-hidden="true" text-anchor="${anchor}">${tsp}</text><text text-anchor="${anchor}">${tsp}</text></a>`;
     });
     s.setAttribute('viewBox', `0 0 ${W} ${H}`);
     s.innerHTML = grid +
